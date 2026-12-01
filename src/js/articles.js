@@ -1,4 +1,6 @@
 import { showToast } from './utils.js';
+<<<<<<< HEAD
+=======
 import { apiURL } from './search.js';
 
 const publicationTypes = {
@@ -7,6 +9,7 @@ const publicationTypes = {
   'proceedings-article': 'مقاله کنفرانس',
   preprint: 'پیش‌چاپ',
 };
+>>>>>>> master
 
 export function createArticleCard(article) {
   const card = document.createElement('article');
@@ -16,8 +19,13 @@ export function createArticleCard(article) {
   topline.className = 'article-topline';
 
   [
+<<<<<<< HEAD
+    ['article-year', String(article.year)],
+    ['article-type', article.type],
+=======
     ['article-year', article.year ?? 'سال نامشخص'],
     ['article-type', publicationTypes[article.type] || article.type || 'مقاله'],
+>>>>>>> master
     ['', article.source],
   ].forEach(([className, value]) => {
     const item = document.createElement('span');
@@ -31,11 +39,21 @@ export function createArticleCard(article) {
   });
 
   const title = document.createElement('h2');
+<<<<<<< HEAD
+=======
   title.dir = 'auto';
+>>>>>>> master
   title.textContent = article.title;
 
   const authors = document.createElement('p');
   authors.className = 'authors';
+<<<<<<< HEAD
+  authors.textContent = article.authors;
+
+  const abstract = document.createElement('p');
+  abstract.className = 'abstract';
+  abstract.textContent = article.abstract;
+=======
   authors.dir = 'auto';
   authors.textContent = article.authors || 'نام نویسندگان در منبع ثبت نشده است.';
 
@@ -44,6 +62,7 @@ export function createArticleCard(article) {
   abstract.dir = 'auto';
   abstract.textContent = article.abstract
     || (article.snippet ? `گزیدهٔ جست‌وجو: ${article.snippet}` : 'چکیده در دسترس نیست.');
+>>>>>>> master
 
   const actions = document.createElement('div');
   actions.className = 'article-actions';
@@ -53,6 +72,14 @@ export function createArticleCard(article) {
   copyButton.textContent = 'کپی عنوان';
   copyButton.addEventListener('click', () => copyTitle(article.title));
 
+<<<<<<< HEAD
+  const sourceLabel = document.createElement('span');
+  sourceLabel.className = 'article-source';
+  sourceLabel.textContent = 'منبع نمونه';
+
+  actions.append(copyButton, sourceLabel);
+  card.append(topline, title, authors, abstract, actions);
+=======
   const sourceLink = document.createElement('a');
   sourceLink.href = article.sourceUrl;
   sourceLink.target = '_blank';
@@ -77,10 +104,13 @@ export function createArticleCard(article) {
     card.append(doi);
   }
   card.append(actions);
+>>>>>>> master
 
   return card;
 }
 
+<<<<<<< HEAD
+=======
 async function downloadPDF(button, path) {
   button.disabled = true;
   button.textContent = 'در حال دریافت PDF…';
@@ -109,6 +139,7 @@ async function downloadPDF(button, path) {
   }
 }
 
+>>>>>>> master
 async function copyTitle(title) {
   try {
     await navigator.clipboard.writeText(title);
