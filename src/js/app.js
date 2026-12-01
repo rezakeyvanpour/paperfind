@@ -25,11 +25,8 @@ const elements = {
   articleList: document.querySelector('#articleList'),
   resultCount: document.querySelector('#resultCount'),
   emptyState: document.querySelector('#emptyState'),
-<<<<<<< HEAD
-=======
   searchNotice: document.querySelector('#searchNotice'),
   retrySearch: document.querySelector('#retrySearch'),
->>>>>>> master
   clearFromEmpty: document.querySelector('#clearFromEmpty'),
   yearFrom: document.querySelector('#yearFrom'),
   yearTo: document.querySelector('#yearTo'),
@@ -40,10 +37,7 @@ const elements = {
 
 const state = {
   query: '',
-<<<<<<< HEAD
-=======
   pending: null,
->>>>>>> master
 };
 
 function setPage(page) {
@@ -61,37 +55,13 @@ function setPage(page) {
   });
 }
 
-<<<<<<< HEAD
-function renderResults() {
-=======
 async function renderResults() {
->>>>>>> master
   const range = getYearRange(elements);
 
   if (!range) {
     return;
   }
 
-<<<<<<< HEAD
-  const articles = searchArticles({
-    query: state.query,
-    ...range,
-    sortBy: elements.sortBy.value,
-  });
-
-  renderArticleList(elements.articleList, articles);
-
-  elements.resultCount.textContent =
-    `${numberFormat.format(articles.length)} مقاله`;
-
-  elements.emptyState.hidden = articles.length > 0;
-  elements.articleList.hidden = articles.length === 0;
-
-  elements.clearFromEmpty.hidden =
-    range.from === null && range.to === null;
-
-  renderActiveFilters(elements.activeFilters, range);
-=======
   state.pending?.abort();
   const controller = new AbortController();
   state.pending = controller;
@@ -142,7 +112,6 @@ async function renderResults() {
       elements.articleList.removeAttribute('aria-busy');
     }
   }
->>>>>>> master
 }
 
 function startSearch(value) {
@@ -178,12 +147,9 @@ function startSearch(value) {
 
 function returnToHome(event) {
   event?.preventDefault();
-<<<<<<< HEAD
-=======
   state.pending?.abort();
   state.pending = null;
   elements.articleList.removeAttribute('aria-busy');
->>>>>>> master
 
   setPage('home');
 
@@ -232,10 +198,7 @@ document
   .addEventListener('click', handleResetFilters);
 
 elements.sortBy.addEventListener('change', renderResults);
-<<<<<<< HEAD
-=======
 elements.retrySearch.addEventListener('click', renderResults);
->>>>>>> master
 
 [elements.yearFrom, elements.yearTo].forEach((input) => {
   input.addEventListener('input', () => {

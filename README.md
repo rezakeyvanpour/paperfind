@@ -1,53 +1,5 @@
 # PaperFind
 
-<<<<<<< HEAD
-A Persian-language academic article discovery interface built for a focused search experience.
-
-## Current Status
-
-The frontend prototype is complete. Search and filtering currently run against a small in-memory sample dataset. Results are illustrative and must not be used as academic references.
-
-## Stack
-
-- HTML5
-- CSS3
-- Vanilla JavaScript (ES modules)
-
-## Features
-
-- Persian and English text normalization
-- Search across article titles, abstracts, authors, and metadata
-- Relevance-based result ranking
-- Sorting by relevance and publication year
-- Publication-year range filtering with validation
-- Responsive layout
-- Keyboard-accessible interactions
-
-## Run Locally
-
-Serve the project root with a local development server and open its URL in a browser.
-
-JavaScript ES modules require an HTTP server. Opening `index.html` directly through a `file://` URL is not supported.
-
-## Project Structure
-
-```text
-paperfind/
-├── index.html
-├── README.md
-└── src/
-    ├── css/
-    │   ├── base.css
-    │   ├── components.css
-    │   └── main.css
-    └── js/
-        ├── app.js
-        ├── articles.js
-        ├── data.js
-        ├── filters.js
-        ├── search.js
-        └── utils.js
-=======
 PaperFind pairs a Persian academic search interface with a Go service. It aggregates live scholarly metadata and offers PDF downloads when a source reports an open copy.
 
 ## Run locally
@@ -122,4 +74,3 @@ Malformed inputs return `400`. If no enabled provider succeeds, the response is 
 When `canDownload` is true, `downloadUrl` gives a relative path valid for 30 minutes. The service uses open PDF URLs from arXiv, Semantic Scholar, OpenAlex, and optionally Unpaywall. It fetches the PDF over HTTPS, checks the PDF signature, and returns a PDF attachment up to 25 MiB. Expired links return `404`; a source that declines the request or fails to deliver a PDF returns `502`. The frontend keeps the article and its source link available.
 
 **`GET /api/health`** returns `{"status":"ok"}` for process liveness.
->>>>>>> master
